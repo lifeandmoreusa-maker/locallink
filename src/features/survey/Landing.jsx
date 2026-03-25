@@ -86,21 +86,21 @@ const Landing = ({ config, theme, onNext }) => {
           onClick={() => onNext('standard')}
           className="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 rounded-[2.5rem] p-8 text-white shadow-[0_20px_50px_rgba(30,58,138,0.25)] border border-indigo-500/20 relative overflow-hidden cursor-pointer active:scale-[0.98] transform hover:-translate-y-1 hover:shadow-[0_30px_60px_rgba(30,58,138,0.4)] transition-all duration-300 group"
         >
-          <div className="absolute right-0 bottom-0 w-3/5 h-[120%] pointer-events-none transform translate-x-4 translate-y-8 group-hover:scale-105 group-hover:-translate-y-0 transition-transform duration-700 ease-out z-0">
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-slate-900/90 z-10"></div>
-            <img src="/jus-character.png" alt="J-US Mascot" className="w-[120%] h-[120%] object-cover object-bottom" onError={(e) => {e.target.style.display='none'}} />
+          {/* 캐릭터를 우측 상단으로 배치하여 얼굴이 가리지 않게 수정 */}
+          <div className="absolute right-0 top-0 w-1/2 h-full pointer-events-none transform group-hover:scale-105 transition-transform duration-700 ease-out z-0 opacity-85">
+            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-slate-900 z-10 w-full h-full"></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-indigo-900 z-10 w-full h-full"></div>
+            <img src="/jus-character.png" alt="J-US Mascot" className="w-full h-[90%] mt-4 object-contain object-right-top drop-shadow-2xl" onError={(e) => {e.target.style.display='none'}} />
           </div>
           
-          <div className="flex justify-between items-start mb-6 relative z-10">
-            <div className="inline-block bg-indigo-500/20 backdrop-blur-md border border-indigo-400/30 text-indigo-300 text-[10px] font-black italic px-4 py-1.5 rounded-full uppercase tracking-tighter">
+          <div className="flex justify-between items-start mb-10 relative z-10">
+            <div className="inline-block bg-indigo-500/20 backdrop-blur-md border border-indigo-400/30 text-indigo-300 text-[10px] font-black italic px-4 py-1.5 rounded-full uppercase tracking-tighter shadow-sm">
               세미나 참여 리워드
             </div>
-            <div className="w-10 h-10 bg-white/5 backdrop-blur-md rounded-full flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform duration-300">
-              <Icon name="gift" size={20} className="text-emerald-400" />
-            </div>
+            {/* 선물상자 삭제됨 */}
           </div>
 
-          <h2 className="text-[1.75rem] font-black mb-5 break-keep leading-[1.2] text-white drop-shadow-md">
+          <h2 className="text-[1.75rem] font-black mb-5 break-keep leading-[1.2] text-white drop-shadow-md relative z-10">
             인카 서포터즈<br/>프리미엄 세미나
           </h2>
           
