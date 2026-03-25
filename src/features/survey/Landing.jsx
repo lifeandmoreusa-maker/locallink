@@ -30,8 +30,8 @@ const Landing = ({ config, theme, onNext }) => {
         <div className="text-left flex flex-col gap-8">
           {/* 관심 유도 */}
           <div className="animate-fade-in" style={{animationDelay: '0.1s'}}>
-            <span className="inline-block bg-indigo-50 text-indigo-600 text-[10px] font-black px-3 py-1.5 rounded-lg mb-4 tracking-widest uppercase border border-indigo-100/50">
-              New Era of Ad-Rewards
+            <span className="inline-block bg-indigo-50 text-indigo-600 text-[10px] font-black px-3 py-1.5 rounded-lg mb-4 tracking-widest border border-indigo-100/50">
+              공식 마케팅 리워드 캠페인
             </span>
             <h2 className="text-[2.2rem] font-black leading-[1.2] break-keep text-slate-900 tracking-tight">
               보는 광고에서<br/>
@@ -110,15 +110,15 @@ const Landing = ({ config, theme, onNext }) => {
             <span className="bg-white/10 border border-white/5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-200">#참여 즉시 지급</span>
           </div>
 
-          <div className="border-t border-white/10 pt-6 flex justify-between items-end relative z-10">
+          <div className="border-t border-white/10 pt-6 flex flex-col gap-5 relative z-10 w-full">
             <div>
               <p className="text-[11px] font-black text-indigo-300 uppercase tracking-widest mb-1 opacity-90">참여 당일 보상금</p>
               <p className="text-[2.5rem] font-black italic text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-yellow-200 leading-none drop-shadow-[0_2px_10px_rgba(251,191,36,0.3)]">
                 ₩{(config.stdReward || 40000).toLocaleString()}
               </p>
             </div>
-            <div className="flex bg-amber-400 hover:bg-amber-300 text-slate-900 rounded-full items-center justify-center px-6 py-3.5 shadow-[0_0_20px_rgba(251,191,36,0.4)] group-hover:shadow-[0_0_30px_rgba(251,191,36,0.6)] group-hover:scale-105 transition-all duration-300">
-              <span className="font-black mr-2 tracking-tighter">참여하기</span>
+            <div className="flex w-full bg-amber-400 hover:bg-amber-300 text-slate-900 rounded-full items-center justify-center px-6 py-4 shadow-[0_0_20px_rgba(251,191,36,0.4)] group-hover:shadow-[0_0_30px_rgba(251,191,36,0.6)] group-hover:scale-[1.02] transition-all duration-300">
+              <span className="font-black text-lg mr-2 tracking-tighter whitespace-nowrap">참여하기</span>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="transform group-hover:translate-x-1 transition-transform">
                 <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
