@@ -1,0 +1,123 @@
+import React, { useState, useEffect } from 'react';
+import { db, APP_ID, auth, signInAnonymously, doc, getDoc } from './lib/firebase';
+import { THEMES, LATEST_DEFAULTS } from './constants';
+import SurveyContainer from './features/survey/SurveyContainer';
+import AdminContainer from './features/admin/AdminContainer';
+import Icon from './components/Icon';
+
+function App() {
+  const [view, setView] = useState('survey'); 
+  const [config, setConfig] = useState({
+    merchantId: "default", 
+    merchantName: "로컬링크 파트너", 
+    themeType: "general", 
+    marketerName: "",
+    marketerRecipient: "", 
+    password: "1234",
+    deliveryType: "owner",
+    stdPrice: 120000, 
+    prePrice: 200000, 
+    stdReward: 40000, 
+    preReward: 50000,
+    stdOptions: LATEST_DEFAULTS.stdOptions,
+    preOptions: "법인 대표, 개인사업자, 전문직, 자산가",
+    stdQuestions: "월 고정비 지출|생활 단계별 자금(주택/교육/노후) 등|예상치 못한 상황에 대한 대비|세무 비용 및 건보료 가계 부담|사업 운전자금/시설자금|사업 구조 전환에 따른 자산 가치|미정산 재무계정의 리스크 및 정산 효율성|사내 유보 자본의 유동화 및 자본구조 최적화|기업 승계 및 세대 간 자산 이동 효율성",
+    heroTitle: "광고를 보는 시대에서\n[#PRIMARY]광고비 를 받는[/#] 시대로.",
+    heroTitleColor: "#0f172a",
+    heroSubText: "대기업 광고 예산을 직접 정산 받으세요!\n소비자에게 광고비를 정당하게 환원! '플랫폼'",
+    heroSubTextColor: "#64748b",
+    heroTitleMedical: "광고를 보는 시대에서\n[#PRIMARY]광고비 를 받는[/#] 시대로.",
+    heroTitleMedicalColor: "#0f172a",
+    heroSubTextMedical: "대기업 광고 예산을 직접 정산 받으세요!\n소비자에게 광고비를 정당하게 환원! '플랫폼'",
+    heroSubTextMedicalColor: "#64748b",
+    medicalThanks: LATEST_DEFAULTS.commonLegalNotice,
+    generalThanks: LATEST_DEFAULTS.commonLegalNotice,
+    generalThanksColor: "#334155",
+    thirdPartyRecipient: "로컬링크 제휴 분석 전문가",
+    thirdPartyPurpose: "약 20분 내외 심층 인터뷰 진행 ",
+    thirdPartyItems: "수집된 개인정보 및 응답 데이터 일체",
+    contractIntro: LATEST_DEFAULTS.contractIntro,
+  });
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const init = async () => {
+      try {
+        await signInAnonymously(auth);
+        
+        const params = new URLSearchParams(window.location.search);
+        let mid = params.get('id');
+        
+        if (!mid && window.location.search.length > 1) {
+          const search = decodeURIComponent(window.location.search.substring(1));
+          if (search.startsWith('id=')) mid = search.substring(3);
+          else mid = search;
+        }
+        
+        if (mid) {
+          mid = decodeURIComponent(mid);
+          const snap = await getDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'merchants', mid));
+          if (snap.exists()) {
+            const data = snap.data();
+            const mergedConfig = { ...data, merchantId: mid };
+            if (!data.stdOptions || data.stdOptions.includes("사회 초년생")) {
+              mergedConfig.stdOptions = LATEST_DEFAULTS.stdOptions;
+            }
+            if (!data.contractIntro || data.contractIntro.includes("상업적으로 활용하는 대가")) {
+              mergedConfig.contractIntro = LATEST_DEFAULTS.contractIntro;
+            }
+            setConfig(prev => ({ ...prev, ...mergedConfig }));
+          } else {
+            setConfig(prev => ({ ...prev, merchantId: mid }));
+          }
+        }
+      } catch (e) {
+        console.error("Initialization failed", e);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    init();
+  }, []);
+
+  const theme = THEMES[config.themeType] || THEMES.general;
+
+  if (isLoading) return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-white space-y-8 px-8">
+      <div className="relative">
+        <Icon name="loader" size={80} className="text-indigo-600" />
+      </div>
+      <div className="text-center">
+        <p className="text-indigo-600 font-black text-2xl tracking-tighter italic">처리 중입니다...</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen flex flex-col items-center overflow-x-hidden relative">
+      {view === 'survey' ? (
+        <>
+          <SurveyContainer 
+            config={config} 
+            theme={theme} 
+          />
+          <div className="pb-8 pt-6 flex flex-col items-center bg-white px-6 text-center w-full max-w-md">
+            <div className="flex justify-center">
+              <button onClick={() => setView('admin')} className="text-[9px] font-black text-slate-300 uppercase tracking-[0.2em] flex items-center gap-1.5 hover:text-indigo-400 transition-colors">
+                <Icon name="lock" size={9} /> Administrator
+              </button>
+            </div>
+          </div>
+        </>
+      ) : (
+        <AdminContainer 
+          config={config} 
+          setConfig={setConfig} 
+          setView={setView} 
+        />
+      )}
+    </div>
+  );
+}
+
+export default App;
